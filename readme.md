@@ -1,42 +1,26 @@
-# 📚 Interactive Library Management System
+# 📚 Simple Library System - Task 3 (Live API Integration)
 
-## 📌 Project Overview
-This project is built for **Task 1: Python Fundamentals** of the Harzio Founding Batch 2026 Internship Program. 
+## 📌 What is this project?
+This is my submission for **Task 3: API Integration Project** for the Harzio Python Internship. 
 
-It is a terminal-based command-line interface (CLI) application that allows users to manage a virtual library. The program runs continuously, allowing users to view the catalog, add new books, and update the borrowing status of items in real time.
+In Task 1 and 2, the library system only worked with local files on my computer. For Task 3, I upgraded the system to connect to the live internet. It can now search for real books online, calculate their price using live currency exchange rates, and save those real books straight into my local library database.
 
----
+## 🔗 What APIs Did We Integrate?
+To make this work, I integrated two different live APIs using Python's `requests` library:
 
-## ⚙️ Features & Menu Options
-When the program runs, the user is presented with an interactive menu with 5 options:
-1. **View Available Books:** Scans the library and displays only the books that are currently available, along with the total count.
-2. **Add a New Book:** Prompts the user to enter a new book title and price, automatically generates a new ID, and adds it to the system.
-3. **Borrow a Book:** Checks if a requested book is available and updates its status to `Borrowed`. Prevents double-borrowing.
-4. **Return a Book:** Checks if a book is currently marked as `Borrowed` and updates it back to `Available`.
-5. **Exit Project:** Safely terminates the continuous loop and closes the application.
+1. **Open Library API:** * **What it does:** It acts as an internet book search engine. 
+   * **Integration:** When the user types a topic (like "Python"), the code asks this API for a real book matching that topic and fetches the actual Title and Author.
+2. **Exchange Rate API (ER-API):** * **What it does:** It provides real-time global currency values.
+   * **Integration:** I integrated this to take a global USD book price and instantly convert it into Indian Rupees (INR) using the exact exchange rate of the day.
 
----
+## ⚙️ What We Actually Did (How it Works)
+Here is the step-by-step logic of what was added for Task 3:
+* **Added Option 6 to the Menu:** Created a new option for "Live Internet Book Lookup".
+* **Sending Requests:** Used `requests.get()` to talk to the API servers and fetch data.
+* **Reading JSON Data:** The APIs send data back in a format called JSON. My code reads this JSON and turns it into standard Python dictionaries so we can pull out exactly what we need (like the title or the conversion rate).
+* **Merging with Task 2:** After fetching the book and calculating the price, the program asks the user if they want to save it. If they say "yes", it uses the File Handling from Task 2 to permanently save that internet book into the `library_books.csv` file.
 
-## 🧠 Python Concepts Demonstrated
-To fulfill the Harzio Phase 1 requirements, this project strictly utilizes foundational Python features without relying on external databases or complex object-oriented programming (OOP).
-
-* **Data Structures:** The library database is built using a global **List** containing nested **Dictionaries**. Each dictionary holds specific key-value pairs (ID, Title, Price, Status).
-* **Functions:** Every menu option is encapsulated in its own modular `def` function to keep the code clean and readable.
-* **Control Flow & Logic:** Extensive use of `if/elif/else` statements for decision-making (e.g., checking if a book is actually available before allowing someone to borrow it).
-* **Loops:** * A `while True` loop is used to keep the main menu running infinitely until the user explicitly chooses to exit.
-  * `for` loops are used to iterate through the data structures to find specific book IDs.
-* **Error Handling:** `try/except` blocks are used to prevent the program from crashing if a user types a letter when they were supposed to type a number.
-
----
-
-## 🚀 Setup & Execution Guide
-
-### Prerequisites
-* You must have **Python 3.x** installed on your system.
-* No external libraries or installations (like `pip install`) are required.
-
-### How to Run
-1. Open your native terminal or command prompt.
-2. Navigate to the folder containing this project:
+## 🚀 How to Run the Project
+1. **Install Requests:** Since this uses the internet, you need the requests library. Run this in your terminal:
    ```bash
-   cd simple-library-system
+   pip install requests
